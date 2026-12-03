@@ -10,41 +10,44 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f2f1ef;
-      --ink: #1c1c1c;
+      --bg: #f3f1ee;
+      --ink: #2d2d2d;
       --soft: #6f6b66;
-      --line: #ddd9d3;
-      --card: #ffffff;
+      --line: #e2ddd6;
+      --card: #fffcf8;
+      --gold: #a88a5c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       font-family: "IBM Plex Sans Arabic", sans-serif;
       color: var(--ink);
-      background: var(--bg);
+      background:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(168, 138, 92, 0.12), transparent 60%),
+        var(--bg);
       display: grid;
       place-items: center;
       padding: 1.5rem;
     }
     .card {
-      width: min(340px, 100%);
+      width: min(380px, 100%);
       background: var(--card);
       border: 1px solid var(--line);
-      padding: 1.5rem 1.25rem 1.25rem;
+      padding: 1.35rem 1.1rem 1.2rem;
       text-align: center;
     }
     .names {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 600;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.25rem;
     }
     .sub {
       color: var(--soft);
-      font-size: 0.92rem;
-      margin-bottom: 1.1rem;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
     }
     .qr {
-      width: 220px;
+      width: min(300px, 100%);
       margin: 0 auto 1rem;
     }
     .qr img {
@@ -59,14 +62,13 @@
       flex-wrap: wrap;
     }
     a {
-      appearance: none;
       border: 1px solid var(--ink);
       background: var(--ink);
       color: #fff;
       font: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
-      padding: 0.6rem 1rem;
+      padding: 0.58rem 0.95rem;
       text-decoration: none;
     }
     a.secondary {
@@ -74,26 +76,26 @@
       color: var(--ink);
     }
     .note {
-      margin-top: 0.9rem;
+      margin-top: 0.85rem;
       color: var(--soft);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
   </style>
 </head>
 <body>
   <main class="card">
     <p class="names">عادل و يارا</p>
-    <p class="sub">امسح الباركود لفتح الدعوة</p>
+    <p class="sub">باركود مميز لفتح الدعوة</p>
     <div class="qr">
       <img
-        src="assets/qr-only.png"
+        src="assets/wedding-qr.png"
         alt="باركود دعوة عادل ويارا"
-        width="512"
-        height="512"
+        width="1282"
+        height="1360"
       />
     </div>
     <div class="actions">
-      <a href="assets/qr-only.png" download="adel-yara-qr.png">تحميل الباركود</a>
+      <a href="assets/wedding-qr.png" download="adel-yara-wedding-qr.png">تحميل الباركود</a>
       <a class="secondary" href="assets/invitation.jpg" target="_blank" rel="noopener">فتح الصورة</a>
     </div>
     <p class="note">رابط دائم · يفتح صورة الدعوة مباشرة</p>
