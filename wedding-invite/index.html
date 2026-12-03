@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="دعوة زفاف عادل ويارا" />
-  <title>عادل و يارا</title>
+  <meta name="description" content="باركود دعوة زفاف عادل ويارا" />
+  <title>عادل و يارا — باركود الدعوة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -16,9 +16,7 @@
       --line: #ddd9d3;
       --card: #ffffff;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       min-height: 100vh;
       font-family: "IBM Plex Sans Arabic", sans-serif;
@@ -26,69 +24,41 @@
       background: var(--bg);
       display: grid;
       place-items: center;
-      padding: 1.25rem;
+      padding: 1.5rem;
     }
-
-    .wrap {
-      width: min(420px, 100%);
-      display: grid;
-      gap: 1.25rem;
-      justify-items: center;
-    }
-
-    .invite {
-      width: 100%;
+    .card {
+      width: min(340px, 100%);
       background: var(--card);
-      box-shadow: 0 10px 40px rgba(28, 28, 28, 0.08);
+      border: 1px solid var(--line);
+      padding: 1.5rem 1.25rem 1.25rem;
+      text-align: center;
     }
-
-    .invite img {
+    .names {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .sub {
+      color: var(--soft);
+      font-size: 0.92rem;
+      margin-bottom: 1.1rem;
+    }
+    .qr {
+      width: 220px;
+      margin: 0 auto 1rem;
+    }
+    .qr img {
       display: block;
       width: 100%;
       height: auto;
     }
-
-    .qr-block {
-      width: 100%;
-      text-align: center;
-      padding: 0.25rem 0 0.5rem;
-    }
-
-    .names {
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      margin-bottom: 0.35rem;
-    }
-
-    .sub {
-      color: var(--soft);
-      font-size: 0.92rem;
-      margin-bottom: 1rem;
-    }
-
-    .qr-stage {
-      width: 200px;
-      margin: 0 auto 1rem;
-      padding: 12px;
-      background: var(--card);
-      border: 1px solid var(--line);
-    }
-
-    #qrCanvas {
-      width: 100% !important;
-      height: auto !important;
-      display: block;
-    }
-
     .actions {
       display: flex;
       gap: 0.5rem;
       justify-content: center;
       flex-wrap: wrap;
     }
-
-    button, a.btn {
+    a {
       appearance: none;
       border: 1px solid var(--ink);
       background: var(--ink);
@@ -97,113 +67,36 @@
       font-size: 0.9rem;
       font-weight: 500;
       padding: 0.6rem 1rem;
-      cursor: pointer;
       text-decoration: none;
-      transition: opacity 0.2s ease;
     }
-
-    a.btn {
+    a.secondary {
       background: transparent;
       color: var(--ink);
     }
-
-    button:hover, a.btn:hover { opacity: 0.82; }
-
     .note {
-      margin-top: 0.85rem;
+      margin-top: 0.9rem;
       color: var(--soft);
       font-size: 0.8rem;
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <article class="invite">
+  <main class="card">
+    <p class="names">عادل و يارا</p>
+    <p class="sub">امسح الباركود لفتح الدعوة</p>
+    <div class="qr">
       <img
-        src="assets/invitation.jpg"
-        alt="دعوة زفاف عادل ويارا"
-        width="1080"
-        height="1920"
+        src="assets/qr-only.png"
+        alt="باركود دعوة عادل ويارا"
+        width="512"
+        height="512"
       />
-    </article>
-
-    <section class="qr-block" aria-label="باركود الدعوة">
-      <p class="names">عادل و يارا</p>
-      <p class="sub">امسح الباركود لفتح الدعوة</p>
-      <div class="qr-stage">
-        <canvas id="qrCanvas" width="280" height="280" aria-label="باركود الدعوة"></canvas>
-      </div>
-      <div class="actions">
-        <button type="button" id="downloadQr">تحميل الباركود</button>
-        <a class="btn" href="assets/invitation.jpg" target="_blank" rel="noopener">فتح الصورة</a>
-      </div>
-      <p class="note">رابط دائم · الدعوة شخصية</p>
-    </section>
+    </div>
+    <div class="actions">
+      <a href="assets/qr-only.png" download="adel-yara-qr.png">تحميل الباركود</a>
+      <a class="secondary" href="assets/invitation.jpg" target="_blank" rel="noopener">فتح الصورة</a>
+    </div>
+    <p class="note">رابط دائم · يفتح صورة الدعوة مباشرة</p>
   </main>
-
-  <script src="vendor/qrcode.min.js"></script>
-  <script>
-    (function () {
-      const canvas = document.getElementById("qrCanvas");
-      const downloadBtn = document.getElementById("downloadQr");
-      const url = new URL(window.location.href);
-      url.hash = "";
-      url.search = "";
-      let target = url.toString();
-      if (!target.endsWith("/") && !target.endsWith("index.html")) {
-        target = target.replace(/\/?$/, "/");
-      }
-
-      function drawQr(el, size) {
-        return QRCode.toCanvas(el, target, {
-          errorCorrectionLevel: "M",
-          margin: 1,
-          width: size,
-          color: { dark: "#1c1c1c", light: "#ffffff" },
-        }).then(function () {
-          el.style.width = "100%";
-          el.style.height = "auto";
-        });
-      }
-
-      const displaySize = Math.round(canvas.getBoundingClientRect().width) || 176;
-      drawQr(canvas, Math.max(176, displaySize));
-
-      downloadBtn.addEventListener("click", async function () {
-        const out = document.createElement("canvas");
-        const qrSize = 480;
-        const pad = 48;
-        out.width = qrSize + pad * 2;
-        out.height = qrSize + pad * 2 + 72;
-        const ctx = out.getContext("2d");
-
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, out.width, out.height);
-
-        ctx.fillStyle = "#1c1c1c";
-        ctx.textAlign = "center";
-        ctx.font = "600 28px IBM Plex Sans Arabic, sans-serif";
-        ctx.fillText("عادل و يارا", out.width / 2, 42);
-
-        const tmp = document.createElement("canvas");
-        await QRCode.toCanvas(tmp, target, {
-          errorCorrectionLevel: "M",
-          margin: 1,
-          width: qrSize,
-          color: { dark: "#1c1c1c", light: "#ffffff" },
-        });
-        ctx.drawImage(tmp, pad, 60);
-
-        ctx.fillStyle = "#6f6b66";
-        ctx.font = "400 18px IBM Plex Sans Arabic, sans-serif";
-        ctx.fillText("امسح لفتح الدعوة", out.width / 2, out.height - 22);
-
-        const link = document.createElement("a");
-        link.download = "adel-yara-qr.png";
-        link.href = out.toDataURL("image/png");
-        link.click();
-      });
-    })();
-  </script>
 </body>
 </html>
